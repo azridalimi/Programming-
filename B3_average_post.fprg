@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="B3_average_post"/>
+        <attribute name="authors" value="azri0"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-11-01 09:26:19 AM"/>
+        <attribute name="created" value="YXpyaTA7TEFQVE9QLU4xVTJGNkMzOzIwMjYtMTEtMDE7MDk6MjA6MDIgQU07Mjc1NA=="/>
+        <attribute name="edited" value="YXpyaTA7TEFQVE9QLU4xVTJGNkMzOzIwMjYtMTEtMDE7MDk6MjY6MTkgQU07MTsyODc2"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="sum, count, number, average" type="Integer" array="False" size=""/>
+            <assign variable="sum" expression="0"/>
+            <assign variable="count" expression="0"/>
+            <do expression="count &lt; 15">
+                <output expression="&quot;Enter number :&quot;" newline="True"/>
+                <input variable="number"/>
+                <assign variable="sum" expression="sum + number"/>
+                <assign variable="count" expression="count+1"/>
+            </do>
+            <assign variable="average" expression="sum / count"/>
+            <output expression="&quot;Average :&quot;&amp; average" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>

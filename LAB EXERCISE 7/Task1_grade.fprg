@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="functionmarkfpc"/>
+        <attribute name="authors" value="azri0"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-15 08:28:29 PM"/>
+        <attribute name="created" value="YXpyaTA7TEFQVE9QLU4xVTJGNkMzOzIwMjYtMTItMTU7MDg6MTE6MDEgUE07Mjc3Mw=="/>
+        <attribute name="edited" value="YXpyaTA7TEFQVE9QLU4xVTJGNkMzOzIwMjYtMTItMTU7MDg6Mjg6MjkgUE07NTsyOTAz"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="mark" type="Integer" array="False" size=""/>
+            <declare name="determination" type="String" array="False" size=""/>
+            <output expression="&quot;Enter your mark (0-100) : &quot;" newline="True"/>
+            <input variable="mark"/>
+            <call expression="gradedetermination(mark)"/>
+            <assign variable="determination" expression="gradedetermination(mark)"/>
+            <output expression="&quot;grade = &quot;&amp;determination" newline="True"/>
+        </body>
+    </function>
+    <function name="gradedetermination" type="String" variable="declare">
+        <parameters>
+            <parameter name="existmark" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="declare" type="String" array="False" size=""/>
+            <if expression="(existmark &gt;= 90)&amp;&amp;(existmark &lt;= 100)">
+                <then>
+                    <assign variable="declare" expression="&quot;A&quot;"/>
+                </then>
+                <else>
+                    <if expression="(existmark&gt;=80)&amp;&amp;(existmark&lt;=90)">
+                        <then>
+                            <assign variable="declare" expression="&quot;B&quot;"/>
+                        </then>
+                        <else>
+                            <if expression="(existmark&gt;=60)&amp;&amp;(existmark&lt;=70)">
+                                <then>
+                                    <assign variable="declare" expression="&quot;C&quot;"/>
+                                </then>
+                                <else>
+                                    <if expression="(existmark&gt;=0)&amp;&amp;(existmark&lt;60)">
+                                        <then>
+                                            <assign variable="declare" expression="&quot;D&quot;"/>
+                                        </then>
+                                        <else>
+                                            <assign variable="declare" expression="&quot;invalid value&quot;"/>
+                                        </else>
+                                    </if>
+                                </else>
+                            </if>
+                        </else>
+                    </if>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

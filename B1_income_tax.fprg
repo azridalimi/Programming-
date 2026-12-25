@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="B1_income_tax"/>
+        <attribute name="authors" value="azri0"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-11-01 09:19:16 AM"/>
+        <attribute name="created" value="YXpyaTA7TEFQVE9QLU4xVTJGNkMzOzIwMjYtMTAtMzE7MTE6MzA6NTkgUE07Mjc3Nw=="/>
+        <attribute name="edited" value="YXpyaTA7TEFQVE9QLU4xVTJGNkMzOzIwMjYtMTEtMDE7MDk6MTk6MTYgQU07NDsyODc4"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="name" type="String" array="False" size=""/>
+            <declare name="monthlyincome, numkids, tax" type="Integer" array="False" size=""/>
+            <output expression="&quot;Enter your name :&quot;" newline="True"/>
+            <input variable="name"/>
+            <output expression="&quot;Enter your monthly income :&quot;" newline="True"/>
+            <input variable="monthlyincome"/>
+            <output expression="&quot;Enter your number of kids :&quot;" newline="True"/>
+            <input variable="numkids"/>
+            <assign variable="tax" expression="0.25 * (monthlyincome * 11 - numkids * 450)"/>
+            <output expression="&quot;Name : &quot;&amp; name" newline="True"/>
+            <output expression="&quot;Tax : &quot;&amp;tax" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>

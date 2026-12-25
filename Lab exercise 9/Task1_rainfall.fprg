@@ -1,0 +1,97 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Task1_rainfall"/>
+        <attribute name="authors" value="azri0"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-20 04:37:25 PM"/>
+        <attribute name="created" value="YXpyaTA7TEFQVE9QLU4xVTJGNkMzOzIwMjYtMTItMTk7MTE6MjE6MzcgUE07Mjc4MQ=="/>
+        <attribute name="edited" value="YXpyaTA7TEFQVE9QLU4xVTJGNkMzOzIwMjYtMTItMjA7MDQ6Mzc6MjUgUE07MTg7Mjk0Mw=="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="indexofhighest, indexoflowest, n, count, indexhighest, indexlowest" type="Integer" array="False" size=""/>
+            <declare name="SumofRain, AverageRain" type="Real" array="False" size=""/>
+            <declare name="rain" type="Real" array="True" size="12"/>
+            <declare name="month" type="String" array="True" size="12"/>
+            <assign variable="SumofRain" expression="0"/>
+            <assign variable="count" expression="0"/>
+            <assign variable="month[0]" expression="&quot;Jan&quot;"/>
+            <assign variable="month[1]" expression="&quot;Feb&quot;"/>
+            <assign variable="month[2]" expression="&quot;March&quot;"/>
+            <assign variable="month[3]" expression="&quot;April&quot;"/>
+            <assign variable="month[4]" expression="&quot;Mei&quot;"/>
+            <assign variable="month[5]" expression="&quot;Jun&quot;"/>
+            <assign variable="month[6]" expression="&quot;July&quot;"/>
+            <assign variable="month[7]" expression="&quot;Aug&quot;"/>
+            <assign variable="month[8]" expression="&quot;Sept&quot;"/>
+            <assign variable="month[9]" expression="&quot;Oct&quot;"/>
+            <assign variable="month[10]" expression="&quot;Nov&quot;"/>
+            <assign variable="month[11]" expression="&quot;Dec&quot;"/>
+            <for variable="n" start="0" end="11" direction="inc" step="1">
+                <output expression="&quot;Rainfall for &quot;&amp;month[n]&amp;&quot; (mm) :&quot;" newline="True"/>
+                <input variable="rain[n]"/>
+                <while expression="rain[n] &lt; 0">
+                    <output expression="&quot;Rainfall cannot be negative. Try again.&quot;" newline="True"/>
+                    <output expression="&quot;Rainfall for &quot;&amp;month[n]&amp;&quot; (mm) :&quot;" newline="True"/>
+                    <input variable="rain[n]"/>
+                </while>
+                <assign variable="rain[n]" expression="rain[n]"/>
+                <assign variable="SumofRain" expression="rain[n] + SumofRain"/>
+                <assign variable="count" expression="count + 1"/>
+            </for>
+            <call expression="indexofhighest(rain,n)"/>
+            <assign variable="indexhighest" expression="indexofhighest(rain,n)"/>
+            <call expression="indexoflowest(rain,n)"/>
+            <assign variable="indexlowest" expression="indexoflowest(rain,n)"/>
+            <assign variable="AverageRain" expression="SumofRain/count"/>
+            <output expression="&quot;Total rainfall: &quot;&amp;SumofRain&amp;&quot;mm&quot;" newline="True"/>
+            <output expression="&quot;Average: &quot;&amp;AverageRain&amp;&quot;mm&quot;" newline="True"/>
+            <output expression="&quot;Highest: &quot;&amp;month[indexhighest]&amp;&quot;(&quot;&amp;Rain[indexhighest]&amp;&quot;mm)&quot;" newline="True"/>
+            <output expression="&quot;Lowest: &quot;&amp;month[indexlowest]&amp;&quot;(&quot;&amp;Rain[indexlowest]&amp;&quot;mm)&quot;" newline="True"/>
+        </body>
+    </function>
+    <function name="indexofhighest" type="Integer" variable="indexhighest">
+        <parameters>
+            <parameter name="Rainvalue" type="Real" array="True"/>
+            <parameter name="index" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="highest" type="Real" array="False" size=""/>
+            <declare name="indexhighest" type="Integer" array="False" size=""/>
+            <assign variable="highest" expression="Rainvalue[0]"/>
+            <assign variable="indexhighest" expression="0"/>
+            <for variable="index" start="1" end="11" direction="inc" step="1">
+                <if expression="Rainvalue[index]&gt;highest">
+                    <then>
+                        <assign variable="highest" expression="Rainvalue[index]"/>
+                        <assign variable="indexhighest" expression="index"/>
+                    </then>
+                    <else/>
+                </if>
+            </for>
+        </body>
+    </function>
+    <function name="indexoflowest" type="Integer" variable="indexlowest">
+        <parameters>
+            <parameter name="RainValue" type="Real" array="True"/>
+            <parameter name="index" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="indexlowest" type="Integer" array="False" size=""/>
+            <declare name="lowest" type="Real" array="False" size=""/>
+            <assign variable="lowest" expression="Rainvalue[0]"/>
+            <assign variable="indexlowest" expression="0"/>
+            <for variable="index" start="1" end="11" direction="inc" step="1">
+                <if expression="Rainvalue[index]&lt;lowest">
+                    <then>
+                        <assign variable="lowest" expression="Rainvalue[index]"/>
+                        <assign variable="indexlowest" expression="index"/>
+                    </then>
+                    <else/>
+                </if>
+            </for>
+        </body>
+    </function>
+</flowgorithm>

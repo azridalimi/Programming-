@@ -1,0 +1,89 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Task2_grades"/>
+        <attribute name="authors" value="azri0"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-20 07:14:20 PM"/>
+        <attribute name="created" value="YXpyaTA7TEFQVE9QLU4xVTJGNkMzOzIwMjYtMTItMjA7MDY6MTI6NTQgUE07Mjc3Ng=="/>
+        <attribute name="edited" value="YXpyaTA7TEFQVE9QLU4xVTJGNkMzOzIwMjYtMTItMjA7MDY6Mzc6MjQgUE07MjthenJpMDtMQVBUT1AtTjFVMkY2QzM7MjAyNi0xMi0xNTswODoxMTowMSBQTTtUYXNrMV9ncmFkZS5mcHJnOzczMTk="/>
+        <attribute name="edited" value="YXpyaTA7TEFQVE9QLU4xVTJGNkMzOzIwMjYtMTItMjA7MDc6MTQ6MjAgUE07MTQ7MjkzMg=="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="studentID" type="Integer" array="True" size="5"/>
+            <declare name="Average" type="Real" array="True" size="5"/>
+            <declare name="n" type="Integer" array="False" size=""/>
+            <declare name="GetGrade" type="String" array="False" size=""/>
+            <declare name="FillGrades" type="Integer" array="False" size=""/>
+            <assign variable="n" expression="5"/>
+            <for variable="n" start="0" end="4" direction="inc" step="1">
+                <output expression="&quot;Student &quot;&amp;(n+1)&amp;&quot; ID and average: &quot;" newline="True"/>
+                <input variable="studentID[n]"/>
+                <input variable="Average[n]"/>
+                <while expression="(studentID[n]&lt;=0)||(Average[n]&lt;=0)">
+                    <output expression="&quot;Invalid Value !! Please double check and Try Again.&quot;" newline="True"/>
+                    <output expression="&quot;Student &quot;&amp;(n+1)&amp;&quot; ID and average: &quot;" newline="True"/>
+                    <input variable="studentID[n]"/>
+                    <input variable="Average[n]"/>
+                </while>
+            </for>
+            <call expression="fillGrades(studentID,Average,n)"/>
+        </body>
+    </function>
+    <function name="fillGrades" type="None" variable="">
+        <parameters>
+            <parameter name="ID" type="Integer" array="True"/>
+            <parameter name="averageValue" type="Real" array="True"/>
+            <parameter name="index" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="Grade" type="String" array="True" size="5"/>
+            <for variable="index" start="0" end="4" direction="inc" step="1">
+                <call expression="GetGrade(averageValue[index])"/>
+                <assign variable="Grade[index]" expression="GetGrade(averageValue[index])"/>
+            </for>
+            <for variable="index" start="0" end="4" direction="inc" step="1">
+                <output expression="&quot;Student ID: &quot;&amp;(ID[index])&amp;&quot; average: &quot;&amp;(averageValue[index])&amp;&quot; grade: &quot;&amp;(Grade[index])" newline="True"/>
+            </for>
+        </body>
+    </function>
+    <function name="GetGrade" type="String" variable="Grade">
+        <parameters>
+            <parameter name="Mark" type="Real" array="False"/>
+        </parameters>
+        <body>
+            <declare name="Grade" type="String" array="False" size=""/>
+            <if expression="(Mark &gt;= 90)&amp;&amp;(Mark &lt;= 100)">
+                <then>
+                    <assign variable="Grade" expression="&quot;A&quot;"/>
+                </then>
+                <else>
+                    <if expression="(Mark&gt;=80)&amp;&amp;(Mark&lt;=90)">
+                        <then>
+                            <assign variable="Grade" expression="&quot;B&quot;"/>
+                        </then>
+                        <else>
+                            <if expression="(Mark&gt;=60)&amp;&amp;(Mark&lt;=70)">
+                                <then>
+                                    <assign variable="Grade" expression="&quot;C&quot;"/>
+                                </then>
+                                <else>
+                                    <if expression="(Mark&gt;=0)&amp;&amp;(Mark&lt;60)">
+                                        <then>
+                                            <assign variable="Grade" expression="&quot;D&quot;"/>
+                                        </then>
+                                        <else>
+                                            <assign variable="Grade" expression="&quot;C&quot;"/>
+                                        </else>
+                                    </if>
+                                </else>
+                            </if>
+                        </else>
+                    </if>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

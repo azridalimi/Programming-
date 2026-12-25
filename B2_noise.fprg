@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="B2_noise"/>
+        <attribute name="authors" value="azri0"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-11-02 05:09:11 PM"/>
+        <attribute name="created" value="YXpyaTA7TEFQVE9QLU4xVTJGNkMzOzIwMjYtMTAtMzE7MTE6NDE6NDAgUE07Mjc2OQ=="/>
+        <attribute name="edited" value="YXpyaTA7TEFQVE9QLU4xVTJGNkMzOzIwMjYtMTEtMDI7MDU6MDk6MTEgUE07MzsyODgz"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="db" type="Integer" array="False" size=""/>
+            <output expression="&quot;Enter the measure sound pressure level (dB):&quot;" newline="True"/>
+            <input variable="db"/>
+            <if expression="db &lt;= 50">
+                <then>
+                    <output expression="&quot;QUIET&quot;" newline="True"/>
+                </then>
+                <else>
+                    <if expression="db &lt;= 70">
+                        <then>
+                            <output expression="&quot;QUIET&quot;" newline="True"/>
+                        </then>
+                        <else>
+                            <if expression="db &lt;= 90">
+                                <then>
+                                    <output expression="&quot;QUIET&quot;" newline="True"/>
+                                </then>
+                                <else>
+                                    <if expression="db &lt;= 110">
+                                        <then>
+                                            <output expression="&quot;QUIET&quot;" newline="True"/>
+                                        </then>
+                                        <else>
+                                            <output expression="&quot;LOUD&quot;" newline="True"/>
+                                        </else>
+                                    </if>
+                                </else>
+                            </if>
+                        </else>
+                    </if>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

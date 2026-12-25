@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="A_even_odd"/>
+        <attribute name="authors" value="azri0"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-11-02 05:21:03 PM"/>
+        <attribute name="created" value="YXpyaTA7TEFQVE9QLU4xVTJGNkMzOzIwMjYtMTAtMzE7MTA6MzA6NTMgUE07Mjc3MA=="/>
+        <attribute name="edited" value="YXpyaTA7TEFQVE9QLU4xVTJGNkMzOzIwMjYtMTEtMDI7MDU6MjE6MDMgUE07MjsyODc3"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="N" type="Integer" array="False" size=""/>
+            <output expression="&quot;Enter any number :&quot;" newline="True"/>
+            <input variable="N"/>
+            <if expression="N % 2 == 0">
+                <then>
+                    <output expression="&quot;Even Number&quot;" newline="True"/>
+                </then>
+                <else>
+                    <output expression="&quot;Odd Number&quot;" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

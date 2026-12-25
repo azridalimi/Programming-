@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="B5_main"/>
+        <attribute name="authors" value="azri0"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-11-01 10:36:06 AM"/>
+        <attribute name="created" value="YXpyaTA7TEFQVE9QLU4xVTJGNkMzOzIwMjYtMTEtMDE7MTA6Mjk6MTMgQU07Mjc1Nw=="/>
+        <attribute name="edited" value="YXpyaTA7TEFQVE9QLU4xVTJGNkMzOzIwMjYtMTEtMDE7MTA6MzY6MDYgQU07MzsyODY3"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="n1, n2, n3" type="Integer" array="False" size=""/>
+            <output expression="&quot;Enter n1:&quot;" newline="True"/>
+            <input variable="n1"/>
+            <output expression="&quot;Enter n2:&quot;" newline="True"/>
+            <input variable="n2"/>
+            <output expression="&quot;Enter n3:&quot;" newline="True"/>
+            <input variable="n3"/>
+            <output expression="&quot;The Average :&quot;&amp; AVRG(n1, n2, n3)" newline="True"/>
+        </body>
+    </function>
+    <function name="AVRG" type="Integer" variable="Result">
+        <parameters>
+            <parameter name="a" type="Integer" array="False"/>
+            <parameter name="b" type="Integer" array="False"/>
+            <parameter name="c" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="Result, sum" type="Integer" array="False" size=""/>
+            <assign variable="sum" expression="a + b + c"/>
+            <assign variable="Result" expression="(sum)/3"/>
+        </body>
+    </function>
+</flowgorithm>

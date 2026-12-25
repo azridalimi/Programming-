@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Task4_calculator"/>
+        <attribute name="authors" value="azri0"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-15 10:16:47 PM"/>
+        <attribute name="created" value="YXpyaTA7TEFQVE9QLU4xVTJGNkMzOzIwMjYtMTItMTU7MDk6NTY6MDQgUE07Mjc4Ng=="/>
+        <attribute name="edited" value="YXpyaTA7TEFQVE9QLU4xVTJGNkMzOzIwMjYtMTItMTU7MTA6MTY6NDcgUE07NTsyODkz"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="menu, num1, num2" type="Integer" array="False" size=""/>
+            <output expression="&quot;---- calculator ----&quot;" newline="True"/>
+            <output expression="&quot; 1-multiply   2-Devide   3-Quit&quot;" newline="True"/>
+            <output expression="&quot;Choice (1-3): &quot;" newline="True"/>
+            <input variable="menu"/>
+            <while expression="((menu &gt; 0)&amp;&amp;(menu &lt;= 3))&amp;&amp;(menu != 3)">
+                <output expression="&quot;Enter number 1: &quot;" newline="True"/>
+                <input variable="num1"/>
+                <output expression="&quot;Enter number 2 : &quot;" newline="True"/>
+                <input variable="num2"/>
+                <if expression="menu == 1">
+                    <then>
+                        <call expression="multiply(num1, num2)"/>
+                    </then>
+                    <else>
+                        <if expression="menu == 2">
+                            <then>
+                                <call expression="devide(num1,num2)"/>
+                            </then>
+                            <else/>
+                        </if>
+                    </else>
+                </if>
+                <output expression="&quot;---- calculator ----&quot;" newline="True"/>
+                <output expression="&quot; 1-multiply   2-Devide   3-Quit&quot;" newline="True"/>
+                <output expression="&quot;Choice (1-3): &quot;" newline="True"/>
+                <input variable="menu"/>
+            </while>
+            <output expression="&quot;Goodbye&quot;" newline="True"/>
+        </body>
+    </function>
+    <function name="devide" type="None" variable="">
+        <parameters>
+            <parameter name="a" type="Integer" array="False"/>
+            <parameter name="b" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="result" type="Integer" array="False" size=""/>
+            <if expression="b == 0">
+                <then>
+                    <output expression="&quot;Cannot divide by zero.&quot;" newline="True"/>
+                </then>
+                <else>
+                    <assign variable="result" expression="a/b"/>
+                    <output expression="&quot;Result : &quot;&amp;result" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+    <function name="multiply" type="None" variable="">
+        <parameters>
+            <parameter name="a" type="Integer" array="False"/>
+            <parameter name="b" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="result" type="Integer" array="False" size=""/>
+            <assign variable="result" expression="a * b"/>
+            <output expression="&quot;Result : &quot;&amp;result" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>

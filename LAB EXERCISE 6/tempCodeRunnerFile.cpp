@@ -1,0 +1,1 @@
+ if (strcmp(text, "quit") == 0)

@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Task2_vip_seat"/>
+        <attribute name="authors" value="azri0"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-15 09:31:38 PM"/>
+        <attribute name="created" value="YXpyaTA7TEFQVE9QLU4xVTJGNkMzOzIwMjYtMTItMTU7MDg6Mzk6MDYgUE07Mjc4OA=="/>
+        <attribute name="edited" value="YXpyaTA7TEFQVE9QLU4xVTJGNkMzOzIwMjYtMTItMTU7MDk6MzE6MzggUE07NjsyODk5"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="numseat" type="Integer" array="False" size=""/>
+            <output expression="&quot;Enter number of seat :&quot;" newline="True"/>
+            <input variable="numseat"/>
+            <call expression="isprime(numseat)"/>
+            <if expression="isprime(numseat)">
+                <then>
+                    <output expression="&quot;Seat &quot; &amp;numseat&amp; &quot; is VIP seat&quot;" newline="True"/>
+                </then>
+                <else>
+                    <output expression="&quot;seat &quot;&amp;numseat&amp;&quot; is a low profile seat &quot;" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+    <function name="isprime" type="Boolean" variable="prime">
+        <parameters>
+            <parameter name="n" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="prime" type="Boolean" array="False" size=""/>
+            <if expression="n &gt; 1">
+                <then>
+                    <declare name="i" type="Integer" array="False" size=""/>
+                    <assign variable="i" expression="2"/>
+                    <assign variable="prime" expression="true"/>
+                    <for variable="n" start="i" end="n-1" direction="inc" step="1">
+                        <if expression="n % i == 0">
+                            <then>
+                                <assign variable="prime" expression="false"/>
+                            </then>
+                            <else/>
+                        </if>
+                    </for>
+                </then>
+                <else>
+                    <assign variable="prime" expression="false"/>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

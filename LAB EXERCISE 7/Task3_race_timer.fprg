@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Task3_race_timer"/>
+        <attribute name="authors" value="azri0"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-15 09:51:21 PM"/>
+        <attribute name="created" value="YXpyaTA7TEFQVE9QLU4xVTJGNkMzOzIwMjYtMTItMTU7MDk6MzM6NTMgUE07Mjc4NQ=="/>
+        <attribute name="edited" value="YXpyaTA7TEFQVE9QLU4xVTJGNkMzOzIwMjYtMTItMTU7MDk6NTE6MjEgUE07MzsyODkw"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="h, m, s, totalseconds" type="Integer" array="False" size=""/>
+            <assign variable="h" expression="0"/>
+            <assign variable="m" expression="0"/>
+            <assign variable="s" expression="0"/>
+            <output expression="&quot;Enter a total seconds :&quot;" newline="True"/>
+            <input variable="totalseconds"/>
+            <call expression="splitseconds(totalseconds, h, m, s)"/>
+        </body>
+    </function>
+    <function name="splitseconds" type="None" variable="hours, minutes, seconds">
+        <parameters>
+            <parameter name="total" type="Integer" array="False"/>
+            <parameter name="hours" type="Integer" array="False"/>
+            <parameter name="minutes" type="Integer" array="False"/>
+            <parameter name="seconds" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="remaining" type="Integer" array="False" size=""/>
+            <assign variable="hours" expression="total / 3600"/>
+            <assign variable="remaining" expression="total % 3600"/>
+            <assign variable="minutes" expression="remaining / 60"/>
+            <assign variable="seconds" expression="remaining % 60"/>
+            <output expression="total&amp; &quot;seconds = &quot;&amp;hours&amp; &quot;h&quot;&amp;minutes&amp;&quot;m&quot;&amp;seconds&amp;&quot;s&quot;" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>

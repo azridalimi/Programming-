@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="B4_applicants"/>
+        <attribute name="authors" value="azri0"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-11-02 05:53:51 PM"/>
+        <attribute name="created" value="YXpyaTA7TEFQVE9QLU4xVTJGNkMzOzIwMjYtMTEtMDE7MDk6MzY6MzEgQU07Mjc2Mw=="/>
+        <attribute name="edited" value="YXpyaTA7TEFQVE9QLU4xVTJGNkMzOzIwMjYtMTEtMDI7MDU6NTM6NTEgUE07NDsyODg3"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="name" type="String" array="False" size=""/>
+            <declare name="years, count, totalyears, averageAge" type="Integer" array="False" size=""/>
+            <assign variable="count" expression="0"/>
+            <assign variable="totalyears" expression="0"/>
+            <output expression="&quot;Enter your name (Press OK to end) :&quot;" newline="True"/>
+            <input variable="name"/>
+            <while expression="name != &quot;OK&quot;">
+                <output expression="&quot;How old are you :&quot;" newline="True"/>
+                <input variable="years"/>
+                <if expression="years &gt;= 8">
+                    <then>
+                        <output expression="&quot;Eligible to use this app&quot;" newline="True"/>
+                        <assign variable="totalyears" expression="totalyears + years"/>
+                        <assign variable="count" expression="count + 1"/>
+                    </then>
+                    <else>
+                        <output expression="&quot;Not eligible to use this app !!, Please contact your administration&quot;" newline="True"/>
+                    </else>
+                </if>
+                <output expression="&quot;Enter your name (Press OK to end) :&quot;" newline="True"/>
+                <input variable="name"/>
+            </while>
+            <assign variable="averageAge" expression="totalyears/count"/>
+            <output expression="&quot;Total user :&quot;&amp;count" newline="True"/>
+            <output expression="&quot;Average user age :&quot;&amp;averageAge" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>
